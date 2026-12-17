@@ -77,6 +77,7 @@ export function mountWorkflowModel(viewport, toolbar, motion) {
   const canvas = document.createElement('canvas');
   const fallback = viewport.querySelector('.model-fallback');
   const phase = toolbar.querySelector('.model-phase');
+  const explodeButton = toolbar.querySelector('[data-view=explode]');
   canvas.setAttribute('aria-label', '三层 3D 工作流，可水平拖动，或使用下方按钮旋转');
   canvas.setAttribute('role', 'img');
   const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
@@ -106,9 +107,8 @@ export function mountWorkflowModel(viewport, toolbar, motion) {
   scene.add(grid);
   const layers = LAYERS.map((spec) => buildLayer(model, spec));
   const beam = new MeshBasicMaterial({ color: '#7dffc0', transparent: true, opacity: .18 });
-  for (const x of [-1.54, 1.54]) {
-    part(model, new BoxGeometry(.026, 1.38, .026), beam, x, 0, .67);
-  }
+  const connectorGeometry = new BoxGeometry(.026, 1.38, .026);
+  const connectors = [-1.54, 1.54].map((x) => part(model, connectorGeometry, beam, x, 0, .67));
   const pulse = part(model, new SphereGeometry(.071, 12, 10), new MeshBasicMaterial({ color: '#e4ffc8' }), 1.54, 0, .67);
   pulse.visible = false;
 
@@ -118,6 +118,8 @@ export function mountWorkflowModel(viewport, toolbar, motion) {
   let viewPitch = pitch;
   let visible = true;
   let activeStage = -1;
+  let exploded = false;
+  let layerSpacing = .76;
   let previousTime;
   let animation = 0;
   let capture;
@@ -130,7 +132,11 @@ export function mountWorkflowModel(viewport, toolbar, motion) {
     const smooth = motion.matches ? 1 : 1 - Math.exp(-seconds * 15);
     viewYaw += (yaw - viewYaw) * smooth;
     viewPitch += (pitch - viewPitch) * smooth;
-    const distance = camera.aspect < 1.25 ? 8.9 : 7.3;
+    const desiredSpacing = exploded ? 1.6 : .76;
+    layerSpacing += (desiredSpacing - layerSpacing) * smooth;
+    const distance = (camera.aspect < 1.25 ? 8.9 : 7.3) + (layerSpacing - .76) * .65;
+    for (const { layer, spec } of layers) layer.position.y = spec.height * layerSpacing;
+    for (const connector of connectors) connector.scale.y = layerSpacing;
     camera.position.set(
       Math.sin(viewYaw) * Math.cos(viewPitch) * distance,
       Math.sin(viewPitch) * distance,
@@ -138,9 +144,10 @@ export function mountWorkflowModel(viewport, toolbar, motion) {
     );
     camera.lookAt(0, -.08, 0);
     pulse.visible = activeStage === 0 && !motion.matches;
-    pulse.position.y = .68 - (time % 950) / 950 * 1.36;
+    pulse.position.y = (.68 - (time % 950) / 950 * 1.36) * layerSpacing;
     renderer.render(scene, camera);
-    if (pulse.visible || Math.abs(viewYaw - yaw) + Math.abs(viewPitch - pitch) > .001) schedule();
+    if (pulse.visible || Math.abs(viewYaw - yaw) + Math.abs(viewPitch - pitch) > .001 ||
+        Math.abs(desiredSpacing - layerSpacing) > .002) schedule();
   }
 
   function schedule() {
@@ -200,12 +207,24 @@ export function mountWorkflowModel(viewport, toolbar, motion) {
 
   toolbar.querySelectorAll('[data-view]').forEach((button) => {
     button.addEventListener('click', () => {
-      if (button.dataset.view === 'reset') {
-        yaw = INITIAL_YAW;
-        pitch = INITIAL_PITCH;
-      } else {
-        yaw += button.dataset.view === 'left' ? -.56 : .56;
+      switch (button.dataset.view) {
+        case 'reset':
+          yaw = INITIAL_YAW;
+          pitch = INITIAL_PITCH;
+          exploded = false;
+          break;
+        case 'explode':
+          exploded = !exploded;
+          break;
+        case 'left':
+          yaw -= .56;
+          break;
+        case 'right':
+          yaw += .56;
+          break;
       }
+      explodeButton.setAttribute('aria-pressed', String(exploded));
+      explodeButton.textContent = exploded ? '合拢' : '拆解';
       schedule();
     });
   });

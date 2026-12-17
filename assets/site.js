@@ -50,7 +50,6 @@ function reset() {
   form.reset();
   inputs.forEach((input) => {
     input.disabled = true;
-    input.classList.remove('is-filled');
   });
   receipt.hidden = true;
   confirm.disabled = true;
@@ -80,7 +79,6 @@ run.addEventListener('click', () => {
 
   function fillField(input, index) {
     input.value = fields[index];
-    input.classList.toggle('is-filled', Boolean(input.value));
     if (index === inputs.length - 1) {
       inputs.forEach((field) => { field.disabled = false; });
       run.disabled = false;
@@ -95,7 +93,7 @@ run.addEventListener('click', () => {
     if (motion.matches) {
       fillField(input, index);
     } else {
-      pending.push(setTimeout(() => fillField(input, index), 130 + index * 150));
+      pending.push(setTimeout(() => fillField(input, index), 95 + index * 90));
     }
   });
 });
@@ -118,7 +116,7 @@ form.addEventListener('submit', (event) => {
 
 async function startModel() {
   try {
-    const { mountWorkflowModel } = await import('./workflow-3d.js');
+    const { mountWorkflowModel } = await import('./workflow-3d.js?v=profile-2');
     model = mountWorkflowModel(viewport, lab.querySelector('.model-toolbar'), motion);
     model?.setStage(appliedStage);
   } catch (error) {
@@ -168,15 +166,19 @@ if ('IntersectionObserver' in window) {
   startModel();
 }
 
-const hero = document.querySelector('.hero');
-const allowParallax = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-hero.addEventListener('pointermove', (event) => {
-  if (!allowParallax.matches) return;
-  const box = hero.getBoundingClientRect();
-  hero.style.setProperty('--hero-x', ((.5 - (event.clientX - box.left) / box.width) * 13) + 'px');
-  hero.style.setProperty('--hero-y', ((.5 - (event.clientY - box.top) / box.height) * 9) + 'px');
-});
-hero.addEventListener('pointerleave', () => {
-  hero.style.removeProperty('--hero-x');
-  hero.style.removeProperty('--hero-y');
-});
+
+const copyContact = document.querySelector('.copy-contact');
+if (navigator.clipboard?.writeText) {
+  const email = document.querySelector('.contact-details a[href^="mailto:"]');
+  const copyStatus = document.querySelector('.copy-status');
+  copyContact.hidden = false;
+  copyContact.addEventListener('click', async () => {
+    copyStatus.textContent = '';
+    try {
+      await navigator.clipboard.writeText(email.textContent.trim());
+      copyStatus.textContent = '邮箱已复制。';
+    } catch {
+      copyStatus.textContent = '可直接选中并复制上方邮箱。';
+    }
+  });
+}

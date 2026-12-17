@@ -47,9 +47,11 @@ function showStage(stage) {
 function reset() {
   pending.forEach(clearTimeout);
   pending = [];
+  delete lab.dataset.processing;
   form.reset();
   inputs.forEach((input) => {
     input.disabled = true;
+    input.classList.remove('is-scanned');
   });
   receipt.hidden = true;
   confirm.disabled = true;
@@ -74,12 +76,15 @@ run.addEventListener('click', () => {
   reset();
   run.disabled = true;
   showStage(0);
+  lab.dataset.processing = '';
   status.textContent = '正在从消息中识别字段…';
   const { fields } = examples[example];
 
   function fillField(input, index) {
     input.value = fields[index];
+    if (input.value) input.classList.add('is-scanned');
     if (index === inputs.length - 1) {
+      delete lab.dataset.processing;
       inputs.forEach((field) => { field.disabled = false; });
       run.disabled = false;
       run.innerHTML = '重新识别 <span aria-hidden="true">↻</span>';
@@ -182,3 +187,41 @@ if (navigator.clipboard?.writeText) {
     }
   });
 }
+
+const studio = document.querySelector('#signal-studio');
+const initializeStudio = () => import('./signal-studio.js?v=signal-3')
+  .then(({ mountSignalStudio }) => mountSignalStudio(studio, motion))
+  .catch((error) => console.warn('Workflow visualization unavailable.', error));
+if ('requestIdleCallback' in window) {
+  requestIdleCallback(initializeStudio, { timeout: 650 });
+} else {
+  setTimeout(initializeStudio, 0);
+}
+
+if ('IntersectionObserver' in window) {
+  const sectionsInView = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      if (!motion.matches) entry.target.classList.add('is-entering');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .35 });
+  document.querySelectorAll('[data-motion]').forEach((element) => sectionsInView.observe(element));
+}
+
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+document.querySelectorAll('[data-spotlight]').forEach((card) => {
+  card.addEventListener('pointermove', (event) => {
+    if (!finePointer.matches || motion.matches) return;
+    const box = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', (event.clientX - box.left) + 'px');
+    card.style.setProperty('--spot-y', (event.clientY - box.top) + 'px');
+  }, { passive: true });
+});
+
+document.querySelectorAll('[data-zoom]').forEach((button) => {
+  const dialog = document.getElementById(button.dataset.zoom);
+  if (typeof dialog.showModal !== 'function') return;
+  button.hidden = false;
+  button.addEventListener('click', () => dialog.showModal());
+});

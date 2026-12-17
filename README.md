@@ -6,7 +6,7 @@
 - `cases/lead-capture/` 是微信线索吸附助手的完整案例。
 - `assets/site.js` 在浏览器中用预置示例模拟识别、人工核对和写入。演示不上传数据，也不连接真实 CRM。
 - `src/workflow-3d.js` 按程序生成电路层、触点、核心芯片和传输光点。`assets/workflow-3d.js` 是 GitHub Pages 直接提供的浏览器 ES 模块，滚动接近演示时才加载。拆解、合拢和转动由访客操作触发，减少动态效果模式下即时切换。
-- 首屏两张 WebP 源自同一张 ImageGen 原创概念图。案例里的实机截图来自微信线索吸附助手公开项目页。
+- 首屏使用自编写的 WebGL 粒子着色器。采集、推理和交付共用几何数据缓冲，并在阶段间插值。无 WebGL 时使用同一粒子场的静态 WebP 截图。案例里的实机截图来自微信线索吸附助手公开项目页。
 
 ## 本地预览
 
@@ -26,3 +26,5 @@ npx esbuild src/workflow-3d.js --bundle --minify --format=esm --target=es2022 --
 ```
 
 Three.js 的 MIT 许可随静态文件一起保存在 `assets/three-LICENSE.txt`。
+
+首页使用自托管的 Noto Serif SC、Noto Sans SC 和 Space Grotesk 字体子集，许可位于 `assets/fonts/`。修改较多中文文案时可更新字体子集，其他字形由系统字体回退。

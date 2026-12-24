@@ -525,7 +525,7 @@
         <span class="line"><span class="split">项目</span><span class="split outline">证据</span></span>
       </h2>
     </div>
-    <p class="sec-note">四个已落地的项目，每个都带可核查的结果数字。点开任意一行，看它解决什么问题、怎么验收。</p>
+    <p class="sec-note">五个已落地的项目，每个都带可核查的结果数字。点开任意一行，看它解决什么问题、怎么验收。</p>
   </div>
 
   <div class="work-list" id="workList">
@@ -563,6 +563,15 @@
         <span class="tags"><i>数据看板</i><i>CRM 抽取</i><i>周度复盘</i></span>
       </span>
       <span class="metric"><span class="m">WEEKLY</span><span class="mc">三位咨询师周度复盘</span></span>
+      <span class="open mono">OPEN ↗</span>
+    </button>
+    <button class="work-row" data-project="atlas" data-cursor="打开">
+      <span class="idx"><b>05</b>3D</span>
+      <span>
+        <span class="t">颌面图谱 · 3D 手术教学</span>
+        <span class="tags"><i>3D 解剖</i><i>手术演示</i><i>外观模拟</i></span>
+      </span>
+      <span class="metric"><span class="m">4 类</span><span class="mc">颌面手术逐步演示</span></span>
       <span class="open mono">OPEN ↗</span>
     </button>
   </div>
@@ -782,6 +791,7 @@
     </a>
     <div class="f-links">
       <a href="https://github.com/Jerry-Tang95/consultant-dashboard-skills" target="_blank" rel="noopener">咨询师看板仓库 ↗</a>
+      <a href="https://jerry-tang95.github.io/craniofacial-atlas/" target="_blank" rel="noopener">颌面图谱在线演示 ↗</a>
       <a href="https://jerry-tang95.github.io/" target="_blank" rel="noopener">现站 jerry-tang95.github.io ↗</a>
     </div>
   </div>
@@ -1029,7 +1039,8 @@
   /* ---------- work preview follows cursor with inertia + tilt ---------- */
   var preview = document.getElementById("preview"), pvInner = document.getElementById("pvInner");
   var PROJECT_ART = { lead: ["#ff4318", "art-chat"], kb: ["#2b3bff", "art-nodes"],
-                      content: ["#101216", "art-flow"], board: ["#7a1fa2", "art-bars"] };
+                      content: ["#101216", "art-flow"], board: ["#7a1fa2", "art-bars"],
+                      atlas: ["#0e7a6d", "art-nodes"] };
   if (finePointer && !reduced && preview) {
     var px = 0, py = 0, ptx = 0, pty = 0, pvOn = false;
     addEventListener("pointermove", function(e){ ptx = e.clientX; pty = e.clientY; });
@@ -1162,7 +1173,14 @@
         points: [["问题", "手工报表慢且口径不一，复盘没有抓手。"],
                  ["做法", "CRM 数据抽取 + 指标建模 + 按咨询师下钻的看板。"],
                  ["验收", "每周固定复盘三位咨询师绩效，数字可追溯。"]],
-        link: "https://github.com/Jerry-Tang95/consultant-dashboard-skills" }
+        link: "https://github.com/Jerry-Tang95/consultant-dashboard-skills" },
+      atlas: { kicker: "PROJECT 05 — 3D ATLAS", bg: "#0e7a6d", title: "颌面图谱 · 3D 手术教学",
+        metric: "4 类", cap: "颌面手术逐步演示 · 在线可打开",
+        desc: "中文颌面解剖与手术教学网页：拖动头颅旋转、滚轮缩放，分层拆解和神经透视观察骨骼、牙列与神经走行。把抽象的颌面手术变成能一步步看的 3D 演示。",
+        points: [["手术演示", "下颌角、颧骨颧弓、正颌、颏成形术，逐步看骨段移动、术前轮廓与固定示意。"],
+                 ["外观模拟", "三维参考头部对比术前术后，支持双向调整与局部擦除。"],
+                 ["三视图模拟", "浏览器本地处理照片，正面及左右侧面轮廓调整，对比图可导出。"]],
+        link: "https://jerry-tang95.github.io/craniofacial-atlas/" }
     };
     var overlay = document.getElementById("overlay");
     if (!overlay) return;

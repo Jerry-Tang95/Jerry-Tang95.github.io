@@ -525,7 +525,7 @@
         <span class="line"><span class="split">项目</span><span class="split outline">证据</span></span>
       </h2>
     </div>
-    <p class="sec-note">五个已落地的项目，每个都带可核查的结果数字。点开任意一行，看它解决什么问题、怎么验收。</p>
+    <p class="sec-note">六个已落地的项目，每个都带可核查的结果数字。点开任意一行，看它解决什么问题、怎么验收。</p>
   </div>
 
   <div class="work-list" id="workList">
@@ -572,6 +572,15 @@
         <span class="tags"><i>3D 解剖</i><i>手术演示</i><i>外观模拟</i></span>
       </span>
       <span class="metric"><span class="m">4 类</span><span class="mc">颌面手术逐步演示</span></span>
+      <span class="open mono">OPEN ↗</span>
+    </button>
+    <button class="work-row" data-project="display" data-cursor="打开">
+      <span class="idx"><b>06</b>SHOW</span>
+      <span>
+        <span class="t">企业展厅智能播控系统</span>
+        <span class="tags"><i>展厅播控</i><i>场景编排</i><i>手机遥控</i></span>
+      </span>
+      <span class="metric"><span class="m">0.3s</span><span class="mc">场景切换确认</span></span>
       <span class="open mono">OPEN ↗</span>
     </button>
   </div>
@@ -792,6 +801,7 @@
     <div class="f-links">
       <a href="https://github.com/Jerry-Tang95/consultant-dashboard-skills" target="_blank" rel="noopener">咨询师看板仓库 ↗</a>
       <a href="https://jerry-tang95.github.io/craniofacial-atlas/" target="_blank" rel="noopener">颌面图谱在线演示 ↗</a>
+      <a href="https://github.com/Jerry-Tang95/smart-display-control" target="_blank" rel="noopener">展厅播控仓库 ↗</a>
       <a href="https://jerry-tang95.github.io/" target="_blank" rel="noopener">现站 jerry-tang95.github.io ↗</a>
     </div>
   </div>
@@ -1040,7 +1050,7 @@
   var preview = document.getElementById("preview"), pvInner = document.getElementById("pvInner");
   var PROJECT_ART = { lead: ["#ff4318", "art-chat"], kb: ["#2b3bff", "art-nodes"],
                       content: ["#101216", "art-flow"], board: ["#7a1fa2", "art-bars"],
-                      atlas: ["#0e7a6d", "art-nodes"] };
+                      atlas: ["#0e7a6d", "art-nodes"], display: ["#c2570a", "art-flow"] };
   if (finePointer && !reduced && preview) {
     var px = 0, py = 0, ptx = 0, pty = 0, pvOn = false;
     addEventListener("pointermove", function(e){ ptx = e.clientX; pty = e.clientY; });
@@ -1180,7 +1190,14 @@
         points: [["手术演示", "下颌角、颧骨颧弓、正颌、颏成形术，逐步看骨段移动、术前轮廓与固定示意。"],
                  ["外观模拟", "三维参考头部对比术前术后，支持双向调整与局部擦除。"],
                  ["三视图模拟", "浏览器本地处理照片，正面及左右侧面轮廓调整，对比图可导出。"]],
-        link: "https://jerry-tang95.github.io/craniofacial-atlas/" }
+        link: "https://jerry-tang95.github.io/craniofacial-atlas/" },
+      display: { kicker: "PROJECT 06 — SMART DISPLAY", bg: "#c2570a", title: "企业展厅智能播控系统",
+        metric: "0.3s", cap: "场景切换设备确认 · 连续播放 30 分钟 0 故障",
+        desc: "一台 Windows 电脑接展厅电视，平时按计划循环播放，来访时手机点一次「领导参观」切场景，接待结束恢复自动。素材、计划和状态全在本地，断网照常播，手机浏览器就是遥控器，不用装应用。",
+        points: [["场景编排", "整文件夹上传素材一键成场景，拖拽调序，图片时长逐条可调。"],
+                 ["播放计划", "按日期、星期、时段排期，人工接管、特殊活动、常规计划分级优先，跨午夜可排。"],
+                 ["验收", "连续播放复测 1800 秒、384 次画面呈现、故障 0；三次切换确认 0.302 / 0.382 / 0.316 秒。"]],
+        link: "https://github.com/Jerry-Tang95/smart-display-control" }
     };
     var overlay = document.getElementById("overlay");
     if (!overlay) return;

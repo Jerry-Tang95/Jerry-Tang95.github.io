@@ -525,7 +525,7 @@
         <span class="line"><span class="split">项目</span><span class="split outline">证据</span></span>
       </h2>
     </div>
-    <p class="sec-note">六个已落地的项目，每个都带可核查的结果数字。点开任意一行，看它解决什么问题、怎么验收。</p>
+    <p class="sec-note">七个已落地的项目，每个都带可核查的结果数字。点开任意一行，看它解决什么问题、怎么验收。</p>
   </div>
 
   <div class="work-list" id="workList">
@@ -577,10 +577,19 @@
     <button class="work-row" data-project="display" data-cursor="打开">
       <span class="idx"><b>06</b>SHOW</span>
       <span>
-        <span class="t">企业展厅智能播控系统</span>
-        <span class="tags"><i>展厅播控</i><i>场景编排</i><i>手机遥控</i></span>
+        <span class="t">互动展厅与播控系统</span>
+        <span class="tags"><i>触屏互动</i><i>3D 头模</i><i>手势导览</i><i>离线运行</i></span>
       </span>
-      <span class="metric"><span class="m">0.3s</span><span class="mc">场景切换确认</span></span>
+      <span class="metric"><span class="m">v2.1</span><span class="mc">免安装包 · 一台电脑运行</span></span>
+      <span class="open mono">OPEN ↗</span>
+    </button>
+    <button class="work-row" data-project="ocarina" data-cursor="打开">
+      <span class="idx"><b>07</b>MUSIC</span>
+      <span>
+        <span class="t">陶笛指法 · 离线跟吹练习室</span>
+        <span class="tags"><i>Agent Skill</i><i>麦克风跟谱</i><i>图解导出</i></span>
+      </span>
+      <span class="metric"><span class="m">v3</span><span class="mc">听你吹 · 谱跟到哪</span></span>
       <span class="open mono">OPEN ↗</span>
     </button>
   </div>
@@ -801,7 +810,8 @@
     <div class="f-links">
       <a href="https://github.com/Jerry-Tang95/consultant-dashboard-skills" target="_blank" rel="noopener">咨询师看板仓库 ↗</a>
       <a href="https://jerry-tang95.github.io/craniofacial-atlas/" target="_blank" rel="noopener">颌面图谱在线演示 ↗</a>
-      <a href="https://github.com/Jerry-Tang95/smart-display-control" target="_blank" rel="noopener">展厅播控仓库 ↗</a>
+      <a href="https://github.com/Jerry-Tang95/smart-display-control" target="_blank" rel="noopener">互动展厅仓库 ↗</a>
+      <a href="https://github.com/Jerry-Tang95/ocarina-tabs" target="_blank" rel="noopener">陶笛指法仓库 ↗</a>
       <a href="https://jerry-tang95.github.io/" target="_blank" rel="noopener">现站 jerry-tang95.github.io ↗</a>
     </div>
   </div>
@@ -1050,7 +1060,7 @@
   var preview = document.getElementById("preview"), pvInner = document.getElementById("pvInner");
   var PROJECT_ART = { lead: ["#ff4318", "art-chat"], kb: ["#2b3bff", "art-nodes"],
                       content: ["#101216", "art-flow"], board: ["#7a1fa2", "art-bars"],
-                      atlas: ["#0e7a6d", "art-nodes"], display: ["#c2570a", "art-flow"] };
+                      atlas: ["#0e7a6d", "art-nodes"], display: ["#c2570a", "art-flow"], ocarina: ["#146658", "art-nodes"] };
   if (finePointer && !reduced && preview) {
     var px = 0, py = 0, ptx = 0, pty = 0, pvOn = false;
     addEventListener("pointermove", function(e){ ptx = e.clientX; pty = e.clientY; });
@@ -1191,13 +1201,20 @@
                  ["外观模拟", "三维参考头部对比术前术后，支持双向调整与局部擦除。"],
                  ["三视图模拟", "浏览器本地处理照片，正面及左右侧面轮廓调整，对比图可导出。"]],
         link: "https://jerry-tang95.github.io/craniofacial-atlas/" },
-      display: { kicker: "PROJECT 06 — SMART DISPLAY", bg: "#c2570a", title: "企业展厅智能播控系统",
-        metric: "0.3s", cap: "场景切换设备确认 · 连续播放 30 分钟 0 故障",
-        desc: "一台 Windows 电脑接展厅电视，平时按计划循环播放，来访时手机点一次「领导参观」切场景，接待结束恢复自动。素材、计划和状态全在本地，断网照常播，手机浏览器就是遥控器，不用装应用。",
-        points: [["场景编排", "整文件夹上传素材一键成场景，拖拽调序，图片时长逐条可调。"],
-                 ["播放计划", "按日期、星期、时段排期，人工接管、特殊活动、常规计划分级优先，跨午夜可排。"],
-                 ["验收", "连续播放复测 1800 秒、384 次画面呈现、故障 0；三次切换确认 0.302 / 0.382 / 0.316 秒。"]],
-        link: "https://github.com/Jerry-Tang95/smart-display-control" }
+      display: { kicker: "PROJECT 06 — INTERACTIVE HALL", bg: "#c2570a", title: "互动展厅与播控系统",
+        metric: "v2.1", cap: "Windows 免安装包 · 本地离线运行",
+        desc: "候诊大屏平时按计划轮播，顾客轻触屏幕、在人像上拖动光圈，就能从感兴趣的部位找到案例、项目和医生；工作人员手机上选一条资料，大屏立即打开。体验结束清空本轮记录，回到轮播。一台 Windows 电脑装完即用，断网照常。",
+        points: [["互动展厅", "案例对照拖动分界线、看图找项目点亮七个部位、医生按科室筛选、跨四栏查找资料。"],
+                 ["触屏与隔空", "互动转盘拨动切换、拖动旋转 3D 头模；摄像头举手隔空导览，停留一秒选中，挥手翻页。"],
+                 ["播控与验收", "场景编排、定时与随机轮播、手机预览跳播、全天排期预览；连续播放 1800 秒 0 故障，切换确认约 0.3 秒。"]],
+        link: "https://github.com/Jerry-Tang95/smart-display-control" },
+      ocarina: { kicker: "PROJECT 07 — OCARINA TABS", bg: "#146658", title: "陶笛指法 · 离线跟吹练习室",
+        metric: "v3", cap: "十二孔 AC · 吹到哪谱跟到哪",
+        desc: "给 AI Agent 一段简谱，生成能看指法、能听你吹、能跟着演奏走谱的离线网页。装进 Codex、DSH、Claude Code 等 Agent 的技能目录，直接发简谱或谱图照片就能出谱。",
+        points: [["听我吹", "麦克风实时识别音高，吹对才往下走，音准表显示偏差几音分；录音不保存、不上传。"],
+                 ["大屏跟练", "定速节拍加示范音，换指的孔亮金圈，难段落循环慢练。"],
+                 ["导出分享", "离线练习页、手机图片（每张最多八格打包 ZIP）、A4 打印谱 PDF。"]],
+        link: "https://github.com/Jerry-Tang95/ocarina-tabs" }
     };
     var overlay = document.getElementById("overlay");
     if (!overlay) return;

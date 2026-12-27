@@ -533,18 +533,18 @@
       <span class="idx"><b>01</b>LEAD</span>
       <span>
         <span class="t">微信线索吸附助手</span>
-        <span class="tags"><i>AI 工作流</i><i>CRM 录入</i><i>一线工具</i></span>
+        <span class="tags"><i>粘贴/自动读取</i><i>查重填表</i><i>话术应答</i></span>
       </span>
-      <span class="metric"><span class="m">−80%</span><span class="mc">线索录入耗时</span></span>
+      <span class="metric"><span class="m">0.60s</span><span class="mc">启动 · 读取 18ms</span></span>
       <span class="open mono">OPEN ↗</span>
     </button>
     <button class="work-row" data-project="kb" data-cursor="打开">
       <span class="idx"><b>02</b>KNOW</span>
       <span>
         <span class="t">医美知识库应答</span>
-        <span class="tags"><i>知识库</i><i>智能应答</i><i>咨询支持</i></span>
+        <span class="tags"><i>207 张知识卡</i><i>带来源答复</i><i>查不到就拒答</i></span>
       </span>
-      <span class="metric"><span class="m">−30%+</span><span class="mc">咨询应答耗时</span></span>
+      <span class="metric"><span class="m">17/17</span><span class="mc">验收检查通过</span></span>
       <span class="open mono">OPEN ↗</span>
     </button>
     <button class="work-row" data-project="content" data-cursor="打开">
@@ -569,9 +569,9 @@
       <span class="idx"><b>05</b>3D</span>
       <span>
         <span class="t">颌面图谱 · 3D 手术教学</span>
-        <span class="tags"><i>3D 解剖</i><i>手术演示</i><i>外观模拟</i></span>
+        <span class="tags"><i>导入 CT 重建</i><i>四部位叠加模拟</i><i>查找收藏讲义</i></span>
       </span>
-      <span class="metric"><span class="m">4 类</span><span class="mc">颌面手术逐步演示</span></span>
+      <span class="metric"><span class="m">CT</span><span class="mc">本机重建 · 不上传影像</span></span>
       <span class="open mono">OPEN ↗</span>
     </button>
     <button class="work-row" data-project="display" data-cursor="打开">
@@ -1169,18 +1169,19 @@
   /* ================= project overlay with FLIP expand ================= */
   function initOverlay(){
     var DATA = {
-      lead: { kicker: "PROJECT 01 — AI WORKFLOW", bg: "#ff4318", title: "微信线索吸附助手",
-        metric: "−80%", cap: "线索录入耗时（约）",
-        desc: "咨询师每天在微信里聊完客户，还要手工把称呼、电话、意向项目、预约时间一条条抄进 CRM——慢、漏、错。这个助手把聊天内容一键吸附成结构化线索，人工只做确认。",
-        points: [["问题", "手工录入占用咨询时间，字段遗漏直接丢线索。"],
-                 ["做法", "AI 提取关键字段并预填 CRM，异常字段高亮待确认。"],
-                 ["验收", "单条线索录入耗时约降 80%，以一线实际使用对比。"]] },
-      kb: { kicker: "PROJECT 02 — KNOWLEDGE BASE", bg: "#2b3bff", title: "医美知识库应答",
-        metric: "−30%+", cap: "咨询应答耗时缩短",
-        desc: "项目知识、价格口径、术后注意事项散落在文档和老员工脑子里，新人答得慢、口径还不一致。知识库把它们收拢成可检索、可追溯的应答系统。",
-        points: [["问题", "知识分散、口径不一，应答速度靠个人经验。"],
-                 ["做法", "结构化知识条目 + 智能检索应答，更新走统一流程。"],
-                 ["验收", "咨询应答耗时缩短 30% 以上。"]] },
+      lead: { kicker: "PROJECT 01 — LEAD WORKFLOW", bg: "#ff4318", title: "微信线索吸附助手",
+        metric: "0.60s", cap: "启动到可响应 · 微信读取 18ms（同机实测中位数）",
+        desc: "在微信旁边核对线索、查重填表，也可以查知识库答复、准备话术。三种模式：粘贴一批消息逐条核对、自动读取当前聊天、应答模式准备获批话术。CRM 由人保存，微信由人发送，助手只做提取和核对。",
+        points: [["三种模式", "粘贴 Alt+1、自动读取 Alt+2、应答 Alt+3；记住群名到媒介/建档类型的映射。"],
+                 ["查重填表", "只查重当前选中的号码，保留消息原文作咨询备注，不自动填微信号字段。"],
+                 ["本版实测", "v2026.12.27.1：启动 1.28s→0.60s，微信完整读取 83.53ms→18.00ms，空闲内存 52.83→43.91 MiB。"]],
+        link: "https://jerry-tang95.github.io/wechat-lead-adsorb-site/" },
+      kb: { kicker: "PROJECT 02 — KNOWLEDGE BASE", bg: "#2b3bff", title: "咨询知识库应答系统",
+        metric: "207", cap: "张知识卡 · 验收检查 17/17 通过",
+        desc: "内部咨询辅助系统：咨询员输入客户原话，系统从知识库检索标准条目，给出带来源、信息级别和更新日期的答复，一键复制话术。查不到就明确拒答并提示向院内核实，不编造价格和政策。",
+        points: [["统一口径", "主题卡 107、FAQ 73、医生卡 12、价目 12，价格逐字照卡，第三方价格标注非本院报价。"],
+                 ["检索链路", "BM25 加向量语义兜底，医生名同音纠错；跨条目问题由大模型整合，失败自动降级直答。"],
+                 ["闭环与审计", "员工提交「库里没有」，管理员审核定稿入库；按角色控制可见性，操作全留审计日志。"]] },
       content: { kicker: "PROJECT 03 — CONTENT PIPELINE", bg: "#101216", title: "内容生产流水线",
         metric: "+50%", cap: "内容产出提升 · 单篇耗时 −50%",
         desc: "企划内容从选题到成稿全靠人肉推进，产能卡在初稿环节。流水线把选题、初稿、改写、排版拆成标准工位，AI 批量产出，人只做判断与把关。",
@@ -1195,11 +1196,11 @@
                  ["验收", "每周固定复盘三位咨询师绩效，数字可追溯。"]],
         link: "https://github.com/Jerry-Tang95/consultant-dashboard-skills" },
       atlas: { kicker: "PROJECT 05 — 3D ATLAS", bg: "#0e7a6d", title: "颌面图谱 · 3D 手术教学",
-        metric: "4 类", cap: "颌面手术逐步演示 · 在线可打开",
-        desc: "中文颌面解剖与手术教学网页：拖动头颅旋转、滚轮缩放，分层拆解和神经透视观察骨骼、牙列与神经走行。把抽象的颌面手术变成能一步步看的 3D 演示。",
-        points: [["手术演示", "下颌角、颧骨颧弓、正颌、颏成形术，逐步看骨段移动、术前轮廓与固定示意。"],
-                 ["外观模拟", "三维参考头部对比术前术后，支持双向调整与局部擦除。"],
-                 ["三视图模拟", "浏览器本地处理照片，正面及左右侧面轮廓调整，对比图可导出。"]],
+        metric: "CT", cap: "导入 CT 本机重建 · 影像不上传服务器",
+        desc: "中文颌面解剖与手术教学网页：旋转拆解参考头颅、透视神经、逐步看截骨与骨段移动；也能导入自己的头颅或颌面 CT，在同一头模上连续调整四个部位，对比术前术后示意。在线打开或离线单文件双击即用。",
+        points: [["导入 CT", "浏览器本机读取 DICOM 重建三维表面，颧弓、下颌角、正颌、颏部叠加调整，综合模拟播放整体变化。"],
+                 ["查找收藏", "中英文搜结构、单颗牙、手术；收藏最多 6 个视图，存图导出带标注 PNG。"],
+                 ["讲义", "文字讲义可全文检索、打印或另存 PDF；禁用脚本也能读正文。"]],
         link: "https://jerry-tang95.github.io/craniofacial-atlas/" },
       display: { kicker: "PROJECT 06 — INTERACTIVE HALL", bg: "#c2570a", title: "互动展厅与播控系统",
         metric: "v2.1", cap: "Windows 免安装包 · 本地离线运行",

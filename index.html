@@ -525,7 +525,7 @@
         <span class="line"><span class="split">项目</span><span class="split outline">证据</span></span>
       </h2>
     </div>
-    <p class="sec-note">七个已落地的项目，每个都带可核查的结果数字。点开任意一行，看它解决什么问题、怎么验收。</p>
+    <p class="sec-note">十一个已落地的项目，每个都带可核查的结果数字。点开任意一行，看它解决什么问题、怎么验收。</p>
   </div>
 
   <div class="work-list" id="workList">
@@ -590,6 +590,42 @@
         <span class="tags"><i>Agent Skill</i><i>麦克风跟谱</i><i>图解导出</i></span>
       </span>
       <span class="metric"><span class="m">v3</span><span class="mc">听你吹 · 谱跟到哪</span></span>
+      <span class="open mono">OPEN ↗</span>
+    </button>
+    <button class="work-row" data-project="wxai" data-cursor="打开">
+      <span class="idx"><b>08</b>AGENT</span>
+      <span>
+        <span class="t">微信 AI 助手</span>
+        <span class="tags"><i>消息监控</i><i>分级自动回复</i><i>人工审核</i></span>
+      </span>
+      <span class="metric"><span class="m">3 角色</span><span class="mc">同一微信号分流</span></span>
+      <span class="open mono">OPEN ↗</span>
+    </button>
+    <button class="work-row" data-project="xinyu" data-cursor="打开">
+      <span class="idx"><b>09</b>CARE</span>
+      <span>
+        <span class="t">心屿 · AI 心理对话助手</span>
+        <span class="tags"><i>阿德勒心理学</i><i>多流派整合</i><i>边界声明</i></span>
+      </span>
+      <span class="metric"><span class="m">61</span><span class="mc">项测试通过</span></span>
+      <span class="open mono">OPEN ↗</span>
+    </button>
+    <button class="work-row" data-project="article" data-cursor="打开">
+      <span class="idx"><b>10</b>SKILL</span>
+      <span>
+        <span class="t">公众号图文创作工作流</span>
+        <span class="tags"><i>八步流程</i><i>大纲卡点</i><i>风格沉淀</i></span>
+      </span>
+      <span class="metric"><span class="m">8 步</span><span class="mc">选题到成品交付</span></span>
+      <span class="open mono">OPEN ↗</span>
+    </button>
+    <button class="work-row" data-project="fde" data-cursor="打开">
+      <span class="idx"><b>11</b>FDE</span>
+      <span>
+        <span class="t">FDE 工作台</span>
+        <span class="tags"><i>单文件离线</i><i>科室到周报</i><i>零依赖</i></span>
+      </span>
+      <span class="metric"><span class="m">1 文件</span><span class="mc">打开即用</span></span>
       <span class="open mono">OPEN ↗</span>
     </button>
   </div>
@@ -1060,7 +1096,7 @@
   var preview = document.getElementById("preview"), pvInner = document.getElementById("pvInner");
   var PROJECT_ART = { lead: ["#ff4318", "art-chat"], kb: ["#2b3bff", "art-nodes"],
                       content: ["#101216", "art-flow"], board: ["#7a1fa2", "art-bars"],
-                      atlas: ["#0e7a6d", "art-nodes"], display: ["#c2570a", "art-flow"], ocarina: ["#146658", "art-nodes"] };
+                      atlas: ["#0e7a6d", "art-nodes"], display: ["#c2570a", "art-flow"], ocarina: ["#146658", "art-nodes"], wxai: ["#0a7d4f", "art-chat"], xinyu: ["#5b4bc4", "art-nodes"], article: ["#b03a2e", "art-flow"], fde: ["#8a6d00", "art-bars"] };
   if (finePointer && !reduced && preview) {
     var px = 0, py = 0, ptx = 0, pty = 0, pvOn = false;
     addEventListener("pointermove", function(e){ ptx = e.clientX; pty = e.clientY; });
@@ -1215,7 +1251,35 @@
         points: [["听我吹", "麦克风实时识别音高，吹对才往下走，音准表显示偏差几音分；录音不保存、不上传。"],
                  ["大屏跟练", "定速节拍加示范音，换指的孔亮金圈，难段落循环慢练。"],
                  ["导出分享", "离线练习页、手机图片（每张最多八格打包 ZIP）、A4 打印谱 PDF。"]],
-        link: "https://github.com/Jerry-Tang95/ocarina-tabs" }
+        link: "https://github.com/Jerry-Tang95/ocarina-tabs" },
+      wxai: { kicker: "PROJECT 08 — WECHAT AGENT", bg: "#0a7d4f", title: "微信 AI 助手",
+        metric: "3 角色", cap: "同一微信号 · 白名单 / 群监控 / AI 分身",
+        desc: "PC 微信消息监控加 AI 回复，本地运行、数据不出本机，无 hook、无协议逆向。白名单客户规则话术优先、未命中走大模型；群消息关键词提醒；其余私聊生成草稿，人工审核后发送。",
+        points: [["实时数据层", "天气、时间、搜索类问题自动调免费数据源，把真实数据注入再组织回复。"],
+                 ["人设门禁", "人设限定业务范围时，范围外问题自动拒绝，不被工具数据带跑。"],
+                 ["安全兜底", "转人工关键词挂起、敏感词转草稿、工作时段与频控上限、会话去重防重复回复。"]],
+        link: "https://github.com/Jerry-Tang95/wechat-ai-assistant" },
+      xinyu: { kicker: "PROJECT 09 — COUNSELING AGENT", bg: "#5b4bc4", title: "心屿 · AI 心理对话助手",
+        metric: "61", cap: "项测试通过 · MVP 原型",
+        desc: "把心理学对话做得更真实、更有出路的 AI 心理自助工具：以阿德勒心理学为骨架，整合人本主义、CBT、DBT、REBT 与存在主义视角。陪用户说清楚、看见模式、换个角度、带走一个能做的下一步。",
+        points: [["定位边界", "不是心理医生，不做诊断治疗开药，不能替代持证咨询师；上线前须专业审阅。"],
+                 ["技术栈", "Next.js + React + TypeScript + Prisma + SQLite，全栈可运行原型。"],
+                 ["展示能力", "把心理学框架落成对话产品结构，而不只是套一层聊天界面。"]],
+        link: "https://github.com/Jerry-Tang95/counseling-agent" },
+      article: { kicker: "PROJECT 10 — WRITING SKILL", bg: "#b03a2e", title: "公众号图文创作工作流",
+        metric: "8 步", cap: "选题确认到发布后沉淀",
+        desc: "给 AI Agent 用的公众号写作 skill：把「有个选题」变成可直接粘进编辑器的成品。大纲先给三个方向、选完才动笔；禁句清单和风格规则压住 AI 味；发布后对比改动，把差异提炼成新规则写回风格文件，越写越准。",
+        points: [["大纲卡点", "硬性关卡不许跳，方向错了不用全篇返工。"],
+                 ["风格沉淀", "第 8 步回看改动提炼规则，第十篇的语感比第一篇准。"],
+                 ["原稿分支", "只优化排版时不改写、不扩写、不加没说过的经历。"]],
+        link: "https://github.com/Jerry-Tang95/wechat-article-skill" },
+      fde: { kicker: "PROJECT 11 — FDE WORKBENCH", bg: "#8a6d00", title: "FDE 工作台",
+        metric: "1 文件", cap: "单文件 · 零依赖 · 离线可用",
+        desc: "AI 业务落地个人记录工作台：科室到项目、跟进记录、待办、周报一条主链路。数据保存在浏览器本地，不上传服务器；一个 HTML 文件打开即用，在线版可直接访问。",
+        points: [["主链路", "科室 → 项目 → 跟进记录 → 待办 → 周报，落地推进有据可查。"],
+                 ["离线零依赖", "单文件交付，不装环境、不配服务器。"],
+                 ["数据边界", "记录只存本地浏览器，多人同步需另接后端并先做合规评估。"]],
+        link: "https://jerry-tang95.github.io/fde-workbench/" }
     };
     var overlay = document.getElementById("overlay");
     if (!overlay) return;
